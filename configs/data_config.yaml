@@ -1,0 +1,60 @@
+# Data Configuration Reference
+# Supported formats and field mappings
+
+# Alpaca format example
+alpaca:
+  instruction_field: "instruction"
+  input_field: "input"
+  output_field: "output"
+  system_message: "You are a helpful AI assistant."
+
+# ShareGPT format example
+sharegpt:
+  conversations_field: "conversations"
+  # Each conversation is a list of:
+  # {"from": "human", "value": "..."} or {"from": "gpt", "value": "..."}
+  system_message: null
+
+# Custom format
+custom:
+  text_field: "text"
+  # Provide a Jinja2 template or use the text field directly
+
+# Common settings
+common:
+  max_seq_length: 2048
+  packing: false
+  streaming: false
+  num_proc: 4
+  eval_size: 0.05
+
+# Popular datasets for MiMo fine-tuning
+recommended_datasets:
+  math:
+    - name: "meta-math/MetaMathQA"
+      format: "alpaca"
+      fields: {instruction_field: "query", output_field: "response"}
+    - name: "nvidia/OpenMathInstruct-2"
+      format: "alpaca"
+      fields: {instruction_field: "problem", output_field: "generated_solution"}
+
+  code:
+    - name: "sahil2801/CodeAlpaca-20k"
+      format: "alpaca"
+      fields: {instruction_field: "instruction", output_field: "output"}
+    - name: "m-a-p/CodeFeedback-Filtered-Instruction"
+      format: "alpaca"
+      fields: {instruction_field: "query", output_field: "answer"}
+
+  chat:
+    - name: "Open-Orca/ShareGPT_Vicuna_unfiltered"
+      format: "sharegpt"
+      fields: {conversations_field: "conversations"}
+    - name: "HuggingFaceH4/ultrachat_200k"
+      format: "sharegpt"
+      fields: {conversations_field: "messages"}
+
+  reasoning:
+    - name: "Open-Orca/OpenOrca"
+      format: "alpaca"
+      fields: {instruction_field: "question", output_field: "response"}
