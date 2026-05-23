@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mimo-finetune"
+version = "0.1.0"
+description = "Production-ready fine-tuning toolkit for Xiaomi MiMo models"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "0xHenz", email = "hndrprstyo@gmail.com"},
+]
+keywords = ["llm", "fine-tuning", "lora", "qlora", "mimo", "xiaomi", "peft"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.1.0",
+    "transformers>=4.40.0",
+    "peft>=0.10.0",
+    "datasets>=2.18.0",
+    "accelerate>=0.28.0",
+    "bitsandbytes>=0.43.0",
+    "trl>=0.8.0",
+    "sentencepiece>=0.2.0",
+    "protobuf>=4.25.0",
+    "pyyaml>=6.0",
+    "wandb>=0.16.0",
+    "einops>=0.7.0",
+    "scipy>=1.12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.3.0",
+    "mypy>=1.9.0",
+    "pre-commit>=3.6.0",
+]
+export = [
+    "llama-cpp-python>=0.2.50",
+    "gguf>=0.6.0",
+    "auto-gptq>=0.7.0",
+    "autoawq>=0.2.0",
+]
+serve = [
+    "vllm>=0.4.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.29.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/0xHenz/mimo-finetune"
+Repository = "https://github.com/0xHenz/mimo-finetune"
+Issues = "https://github.com/0xHenz/mimo-finetune/issues"
+
+[project.scripts]
+mimo-train = "scripts.train:main"
+mimo-eval = "scripts.evaluate:main"
+mimo-export = "scripts.export_model:main"
+
+[tool.setuptools.packages.find]
+include = ["mimo_finetune*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --cov=mimo_finetune --cov-report=term-missing"
